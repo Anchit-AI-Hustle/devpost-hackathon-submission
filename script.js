@@ -376,7 +376,8 @@ export class SprintWorkspace {
         tagline.textContent = track.tagline;
         const meta = this.doc.createElement("span");
         meta.className = "track-meta";
-        meta.textContent = `${track.recommendedTeamSize} builders | ~${track.recommendedSprintHours}h | $${track.typicalBudgetUsd} typical budget`;
+        const builderLabel = track.recommendedTeamSize === 1 ? "builder" : "builders";
+        meta.textContent = `${track.recommendedTeamSize} ${builderLabel} | ~${track.recommendedSprintHours}h | $${track.typicalBudgetUsd} typical budget`;
 
         card.append(title, tagline, meta);
         trackGrid.append(card);

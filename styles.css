@@ -407,9 +407,26 @@ a {
 
 .assistant-panels {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 240px;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 320px);
   gap: 16px;
   margin-top: 16px;
+}
+
+#agent-app [data-ns-slot="agents"],
+#agent-app .ns-agents,
+#agent-app .ns-graph,
+#agent-app #ns-nodes,
+#agent-app #ns-nodes * {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+#agent-app .ns-agents {
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 #agent-app.ns-composed-app [data-ns-slot="chat"] { height: 720px; }
