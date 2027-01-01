@@ -1,0 +1,89 @@
+{
+  "brand": "HackSprint Studio Assistant",
+  "networks": [
+    {
+      "name": "hacksprint_studio",
+      "front_man": "hacksprint_assistant",
+      "hocon": "./hacksprint_studio.network.json",
+      "description": "Plan your hackathon sprint, check team capacity, manage milestones, ask Deadline Desk about open contests or Pricing Beacon about AI and cloud costs, and commit your sprint plan.",
+      "tags": [
+        "agentified-website",
+        "hackathon-planner"
+      ],
+      "sample_queries": [
+        "Which hackathon tracks are available, and how many hours does each take?",
+        "Add a 4-hour Test milestone called 'Run Stage 1 conformance audit' owned by QA.",
+        "Switch my workspace to the Solo Weekend Micro-MVP track and set the budget cap to $10.",
+        "What open AI or web hackathons can I still enter right now?",
+        "What are the current token prices for fast Qwen or Gemini Flash models?",
+        "Commit my sprint plan for The Open Agentic Web Challenge. My name is Priya Sharma.",
+        "Can you register my team on DevPost and buy API credits for us?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://deadline-desk-agent.vercel.app",
+    "https://pricing-beacon-hub.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers after the visitor agrees, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "hacksprint_studio",
+    "front_man": "hacksprint_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1e40af"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "hacksprint_studio",
+        "front_man": "hacksprint_assistant",
+        "aliases": [
+          "hacksprint_studio",
+          "hacksprint_assistant"
+        ],
+        "url": "hacksprint_studio"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_sprint_state",
+      "get_sprint_catalog",
+      "estimate_sprint_effort",
+      "select_track",
+      "add_milestone",
+      "remove_milestone",
+      "update_sprint_settings",
+      "commit_sprint_plan"
+    ]
+  }
+}

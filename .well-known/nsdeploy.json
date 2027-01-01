@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "hacksprint_studio",
+      "front_man": "hacksprint_assistant",
+      "aliases": [
+        "hacksprint_studio",
+        "hacksprint_assistant"
+      ],
+      "url": "hacksprint_studio"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

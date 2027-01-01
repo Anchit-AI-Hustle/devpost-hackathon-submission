@@ -1,0 +1,23 @@
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+
+/hacksprint_studio.network.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+
+/links.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+
+/agent-mcp.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+
+/.well-known/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+
+/bridge/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300

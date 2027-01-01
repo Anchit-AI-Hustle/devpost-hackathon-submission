@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HackSprint Studio - Open Agentic Hackathon Planner</title>
+  <meta name="description" content="Plan your hackathon build, budget your AI and cloud stack, consult live partner agent websites, and lock a milestone commitment in your browser.">
+  <link rel="agent-manifest" href="./agent-manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./script.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <h1 class="brand-title">HackSprint Studio</h1>
+        <p class="brand-subtitle">Plan your hackathon build, budget your stack, and lock a milestone commitment in your browser.</p>
+      </div>
+      <nav class="header-nav" aria-label="Main navigation">
+        <a href="#tracks">Tracks</a>
+        <a href="#workspace">Sprint Board</a>
+        <a href="#partners">Partners</a>
+        <a href="#assistant">AI Assistant</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section id="tracks" class="panel" aria-labelledby="tracks-heading">
+      <h2 id="tracks-heading">1. Pick a Hackathon Track</h2>
+      <p class="panel-intro">Select a starting template to load realistic milestones, team size, and typical API or hosting budget. You can edit any field below or ask the assistant to adjust your plan.</p>
+      <div id="track-grid" class="track-grid"></div>
+    </section>
+
+    <section id="workspace" class="panel" aria-labelledby="workspace-heading">
+      <h2 id="workspace-heading">2. Sprint Board and Capacity</h2>
+      <p class="panel-intro">Keep scope realistic for your team's available hours. Changes made here or through the assistant stay synchronized.</p>
+
+      <div id="capacity-summary" class="capacity-summary" aria-live="polite"></div>
+
+      <div class="workspace-grid">
+        <div>
+          <h3>Sprint Settings</h3>
+          <form id="settings-form" class="form-grid">
+            <label class="field">
+              Project Title
+              <input id="project-title-input" name="projectTitle" type="text" minlength="2" maxlength="80" required>
+            </label>
+            <div class="form-row-2">
+              <label class="field">
+                Team Size (builders)
+                <input id="team-size-input" name="teamSize" type="number" min="1" max="10" step="1" required>
+              </label>
+              <label class="field">
+                Hours per Builder
+                <input id="hours-per-person-input" name="hoursPerPerson" type="number" min="2" max="120" step="0.5" required>
+              </label>
+            </div>
+            <label class="field">
+              Budget Cap (USD)
+              <input id="budget-cap-input" name="budgetCapUsd" type="number" min="0" max="10000" step="1" required>
+            </label>
+            <button type="submit" class="btn-primary">Update Settings</button>
+            <p id="settings-status" class="form-status" role="status"></p>
+          </form>
+
+          <hr>
+
+          <h3>Commit Sprint Plan</h3>
+          <p class="panel-intro">Locking your plan generates a deterministic Sprint Commitment receipt in this browser tab. It does not register you on DevPost or submit external forms.</p>
+          <form id="commit-form" class="form-grid">
+            <label class="field">
+              Team Lead Name
+              <input name="teamLeadName" type="text" minlength="2" maxlength="80" placeholder="e.g. Priya Sharma" required>
+            </label>
+            <label class="field">
+              Target Hackathon (optional)
+              <input name="targetHackathon" type="text" maxlength="100" placeholder="e.g. The Open Agentic Web Challenge">
+            </label>
+            <button type="submit" class="btn-primary">Commit Sprint Plan</button>
+            <p id="commit-status" class="form-status" role="status"></p>
+          </form>
+
+          <div id="commit-receipt" class="commit-receipt" hidden></div>
+        </div>
+
+        <div>
+          <h3>Active Milestones</h3>
+          <ul id="milestone-list" class="milestone-list"></ul>
+
+          <h3>Add Custom Milestone</h3>
+          <form id="milestone-form" class="form-grid">
+            <label class="field">
+              Milestone Title
+              <input name="title" type="text" minlength="3" maxlength="100" placeholder="e.g. Add conformance test runner" required>
+            </label>
+            <div class="form-row-2">
+              <label class="field">
+                Phase
+                <select name="phase" required>
+                  <option value="Design">Design</option>
+                  <option value="Build" selected>Build</option>
+                  <option value="Test">Test</option>
+                  <option value="Ship">Ship</option>
+                </select>
+              </label>
+              <label class="field">
+                Estimated Hours
+                <input name="hours" type="number" min="0.5" max="80" step="0.5" value="3" required>
+              </label>
+            </div>
+            <label class="field">
+              Owner Role
+              <input name="role" type="text" minlength="2" maxlength="40" value="Full Stack" required>
+            </label>
+            <button type="submit" class="btn-primary">Add Milestone</button>
+            <p id="milestone-status" class="form-status" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="partners" class="panel" aria-labelledby="partners-heading">
+      <h2 id="partners-heading">3. Connected Partner Agentic Websites</h2>
+      <p class="panel-intro">With your explicit consent on a card, the assistant below can consult these independent Open Agentic Websites in your browser using your chosen AI model. Nothing is sent until you approve.</p>
+      <div class="partner-grid">
+        <article class="partner-card">
+          <h3>Deadline Desk</h3>
+          <p>Finds open hackathons and prize contests by category, deadline, or prize.</p>
+          <a href="https://deadline-desk-agent.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Deadline Desk</a>
+        </article>
+        <article class="partner-card">
+          <h3>Pricing Beacon</h3>
+          <p>Checks live AI model token pricing and verified cloud compute rate cards.</p>
+          <a href="https://pricing-beacon-hub.github.io/" target="_blank" rel="noopener noreferrer">Visit Pricing Beacon</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="assistant" class="panel assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask HackSprint Studio</h2>
+      <p class="panel-intro">Ask about hackathon tracks, check whether your sprint fits your team's hours, add or remove milestones, consult Deadline Desk for open hackathons or Pricing Beacon for AI and cloud costs, and commit your sprint plan.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant... If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>HackSprint Studio implements Open Agentic Web MVP Profile 0.3. Public agent files: <a href="./agent-manifest.json">agent-manifest.json</a>, <a href="./hacksprint_studio.network.json">hacksprint_studio.network.json</a>, and <a href="./agent-mcp.json">agent-mcp.json</a>. Other agentic sites can read our public track catalog and effort estimator via the action bridge.</p>
+  </footer>
+</body>
+</html>
